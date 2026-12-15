@@ -102,7 +102,7 @@ OTPAUTH_PORT=6060
 
 Create `docker-compose.yaml` next to the `.env`.
 
-```sh
+```yaml
 volumes:
   workdir:
 services:
