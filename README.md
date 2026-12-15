@@ -88,6 +88,41 @@ Map the host dir to the containr dir
 ```
 Navigate to http://localhost:6060/
 
+### Run as Docker Compose project
+
+Prepare an empty directory. Create `.env` inside it.
+
+```sh
+# required: copy paste your "otpauth-migration" string
+OTPAUTH_MIGRATION="otpauth-migration://offline?data=CjwKCt2..."
+
+# optional: if the port 6060 is somehow already occupied
+OTPAUTH_PORT=6060
+```
+
+Create `docker-compose.yaml` next to the `.env`.
+
+```sh
+volumes:
+  workdir:
+services:
+  app:
+    container_name: otpauth
+    image: ghcr.io/dim13/otpauth:latest
+    volumes:
+      - workdir:/workdir
+    working_dir: /workdir
+    entrypoint: "/app/otpauth -http :6060 -workdir /workdir -link ${OTPAUTH_MIGRATION}"
+    ports:
+      - ${OTPAUTH_PORT:-6060}:6060
+```
+
+Run the project inside the directory. Navigate to `http://localhost:(your OTPAUTH_PORT)`
+
+```sh
+docker compose up -d
+```
+
 ## Related projects
 
 See also https://github.com/dim13/2fa for a simple CLI 2FA evaluator.
