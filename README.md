@@ -88,6 +88,21 @@ Map the host dir to the containr dir
 ```
 Navigate to http://localhost:6060/
 
+## Run with Docker Compose
+
+Keeps the migration link out of the shell history.
+Put it into `.env` next to [docker-compose.yml](docker-compose.yml):
+```
+OTPAUTH_MIGRATION=otpauth-migration://offline?data=...
+OTPAUTH_PORT=6060
+```
+```
+docker compose up
+```
+Navigate to http://localhost:6060/
+
+The link is cached in a volume; wipe it with `docker compose down -v`.
+
 ## Related projects
 
 See also https://github.com/dim13/2fa for a simple CLI 2FA evaluator.

@@ -1,0 +1,23 @@
+# Serve decoded OTPs on http://localhost:6060/
+#
+# Put the migration link into .env next to this file:
+#
+#   OTPAUTH_MIGRATION=otpauth-migration://offline?data=...
+#   OTPAUTH_PORT=6060   # optional
+#
+# The link is cached in the workdir volume, so it may be removed from .env
+# after the first run. Use `docker compose down -v` to wipe the cache.
+services:
+  otpauth:
+    image: ghcr.io/dim13/otpauth:latest
+    command:
+      - -workdir=/app/workdir
+      - -http=:6060
+      - -link=${OTPAUTH_MIGRATION:-}
+    ports:
+      - 127.0.0.1:${OTPAUTH_PORT:-6060}:6060
+    volumes:
+      - workdir:/app/workdir
+
+volumes:
+  workdir:
