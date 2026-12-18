@@ -32,7 +32,6 @@ func eventStream(event string, p *migration.Payload) http.HandlerFunc {
 		w.Header().Set("Content-Type", "text/event-stream")
 		w.Header().Set("Cache-Control", "no-cache")
 		w.Header().Set("Connection", "keep-alive")
-		w.Header().Set("Access-Control-Allow-Origin", "*")
 		t := time.NewTicker(time.Second)
 		defer t.Stop()
 		for range t.C {
